@@ -1,0 +1,49 @@
+[Sunnynatas] Game 01
+
+## 1. Challenge Overview (문제 개요)
+- **Platform:** Suninatas
+- **Level:** 0
+- **Description:** ASP스크립트 분석
+- **Target URL:** 'suninatas.com/challenge/web01/web01.asp'
+//아배고파
+---
+
+## 2. Vulnerability Analysis (취약점 분석)
+> 문제를 해결하기 위해 웹 페이지를 탐색하고 취약점을 발견한 과정을 적습니다.
+
+### 🔍 기능 파악 및 입력값 검증
+- 어떤 입력창이나 기능이 있는지 확인 (예: 검색창, 로그인 폼)
+- 싱글 쿼터(`'`), 특수문자 등을 입력했을 때의 반응 기록
+
+### 💻 소스코드 / 패킷 분석 (필요시)
+- HTML 주석, 스크립트 파일 분석 내용
+- Burp Suite로 캡처한 핵심 HTTP 요청/응답 코드 첨부
+
+---
+
+## 3. Exploit Strategy (공격 전략)
+- **발견된 취약점:** (예: Error-based SQL Injection)
+- **공격 시나리오:** 어떻게 취약점을 이용해 Flag나 목표를 탈취할 것인지 단계별 요약
+
+---
+
+## 4. Execution & Proof of Concept (풀이 및 검증)
+> 핵심 풀이 과정을 스크린샷이나 코드 블록과 함께 작성합니다.
+
+1. **Step 1:** (예: UNION 공격을 위해 컬럼 개수 파악)
+   - Payload: `' UNION SELECT NULL, NULL--`
+2. **Step 2:** (예: 데이터베이스 이름 추출)
+   - Payload: `' UNION SELECT username, password FROM users--`
+
+### 🏴 Flag / 성공 화면
+- 최종적으로 획득한 Flag 값이나 풀이 완료 스크린샷 첨부
+- `Flag: SUNINATAS{...}`
+
+---
+
+## 5. Remediation & Retrospective (대응 방안 및 회고)
+### 🛡️ 취약점 패치 방안
+- 개발자 관점에서 이 취약점을 막으려면 어떻게 코드를 수정해야 하는지 작성 (예: Prepared Statement 사용, 입력값 검증 강화)
+
+### 💡 배운 점 / 느낀 점
+- 새롭게 알게 된 개념이나 삽질했던 부분, 다음 풀이에 적용할 점 기록
